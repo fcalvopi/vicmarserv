@@ -65,7 +65,7 @@ app.post("/api/auth/logout", (req, res, next) => {
 
 app.use("/api", requireAuth);
 const resources = {
-  clients: ["clients", ["name","company","identification","email","phone","address","type","notes","active"]],
+  clients: ["clients", ["name","company","contact","city","identification","email","phone","address","type","notes","active"]],
   leads: ["leads", ["name","company","email","phone","source","status","estimated_value","next_contact_at","notes"]],
   services: ["services", ["name","description","unit","base_cost","default_margin","active"]],
   quotes: ["quotes", ["client_id","quote_number","issue_date","valid_until","status","subtotal","margin_amount","tax_rate","tax_amount","total","notes"]],
