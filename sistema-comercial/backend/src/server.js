@@ -109,6 +109,16 @@ for (const [route, [table, fields]] of Object.entries(resources)) {
     } catch (e) { next(e); }
   });
 }
+
+for (const [route, [table]] of Object.entries(resources)) {
+  app.delete(`/api/${route}/:id`, async (req, res, next) => {
+    try {
+      const result = await pool.query(`DELETE FROM ${table} WHERE id = $1 RETURNING id`, [req.params.id]);
+      if (!result.rowCount) return res.status(404).json({ error: "Registro no encontrado." });
+      res.status(204).end();
+    } catch (e) { next(e); }
+  });
+}
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: "Ocurrió un error interno. Revisa los registros del servidor." });
