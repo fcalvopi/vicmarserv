@@ -1,0 +1,30 @@
+databases:
+  - name: vicmar-comercial-db
+    databaseName: vicmar_comercial
+    user: vicmar_app
+    plan: basic-256mb
+    region: ohio
+
+services:
+  - type: web
+    name: vicmar-comercial-api
+    runtime: node
+    rootDir: sistema-comercial/backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    plan: starter
+    region: ohio
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vicmar-comercial-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: APP_ORIGIN
+        sync: false
