@@ -2,7 +2,7 @@ databases:
   - name: vicmar-comercial-db
     databaseName: vicmar_comercial
     user: vicmar_app
-    plan: basic-256mb
+    plan: 0.1c-256mb
     region: ohio
 
 services:
@@ -13,7 +13,7 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
-    plan: starter
+    plan: 0.5c-512mb
     region: ohio
     envVars:
       - key: NODE_ENV
