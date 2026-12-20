@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS clients (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name VARCHAR(180) NOT NULL,
   company VARCHAR(180),
+  contact VARCHAR(180),
+  city VARCHAR(120),
   identification VARCHAR(30),
   email VARCHAR(254),
   phone VARCHAR(40),
